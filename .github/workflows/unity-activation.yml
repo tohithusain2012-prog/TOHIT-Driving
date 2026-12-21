@@ -17,13 +17,26 @@ jobs:
           docker run --rm \
             -v "$PWD/activation:/activation" \
             -w /activation \
+            --entrypoint /bin/bash \
             unityci/editor:6000.0.75f1-base-3 \
-            -batchmode -quit -nographics -createManualActivationFile -logFile -
-          ls -la activation
+            -c '
+              set -e
+              UNITY=$(command -v unity-editor || true)
+              if [ -z "$UNITY" ]; then
+                UNITY=$(find /opt/unity -maxdepth 4 -type f -name Unity 2>/dev/null | head -1)
+              fi
+              if [ -z "$UNITY" ]; then
+                echo "Could not find the Unity executable"; ls -la /opt/unity 2>/dev/null || true; exit 1
+              fi
+              echo "Using Unity: $UNITY"
+              "$UNITY" -batchmode -quit -nographics -createManualActivationFile -logFile - || true
+              ls -la /activation
+            '
+          test -n "$(ls -A activation)" || (echo "No activation file was created"; exit 1)
 
       - name: Upload activation file
         uses: actions/upload-artifact@v4
         with:
           name: Unity-activation-file
-          path: activation/*.alf
+          path: activation/*
           if-no-files-found: error
