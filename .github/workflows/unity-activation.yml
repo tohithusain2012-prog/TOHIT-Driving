@@ -1,0 +1,29 @@
+name: Unity activation request
+
+on:
+  push:
+    paths: ['.github/workflows/unity-activation.yml']
+  workflow_dispatch:
+
+jobs:
+  activation-file:
+    name: Generate activation request (.alf)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Create activation file with Unity 6000.0.75f1
+        run: |
+          mkdir -p activation
+          docker run --rm \
+            -v "$PWD/activation:/activation" \
+            -w /activation \
+            unityci/editor:6000.0.75f1-base-3 \
+            -batchmode -quit -nographics -createManualActivationFile -logFile -
+          ls -la activation
+
+      - name: Upload activation file
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity-activation-file
+          path: activation/*.alf
+          if-no-files-found: error
