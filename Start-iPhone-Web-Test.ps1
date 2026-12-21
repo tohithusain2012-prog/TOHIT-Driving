@@ -4,7 +4,7 @@ $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $webRoot = Join-Path $projectRoot 'Builds\Web'
 
 if (-not (Test-Path (Join-Path $webRoot 'index.html'))) {
-    Write-Host 'Web build not found. In Unity choose: Driving Sim > Build Web for iPhone' -ForegroundColor Yellow
+    Write-Host 'Web build not found. In Unity choose: TOHIT Driving > Build Web for iPhone' -ForegroundColor Yellow
     exit 1
 }
 

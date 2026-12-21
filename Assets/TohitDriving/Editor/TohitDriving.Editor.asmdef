@@ -1,0 +1,10 @@
+{
+  "name": "TohitDriving.Editor",
+  "rootNamespace": "TohitDriving.Editor",
+  "references": [
+    "TohitDriving.Runtime",
+    "Unity.ugui"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}
